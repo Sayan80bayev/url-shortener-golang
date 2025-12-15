@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"url-shortener/internal/config"
 	"url-shortener/internal/repository"
-	service2 "url-shortener/internal/service"
+	svc "url-shortener/internal/service"
 
 	"url-shortener/internal/delivery"
 )
@@ -19,9 +19,9 @@ func main() {
 		log.Fatal(err)
 	}
 
-	adService := service2.NewAdvertisementService(repo, cfg.AdServiceHost)
+	adService := svc.NewAdvertisementService(repo, cfg.AdServiceHost)
 
-	go service2.ListenRabbit(cfg, adService)
+	go svc.ListenRabbit(cfg, adService)
 
 	handler := delivery.NewHTTPHandler(adService)
 	fmt.Println("Server started at :8080")
