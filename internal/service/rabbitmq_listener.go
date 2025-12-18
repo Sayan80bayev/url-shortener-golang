@@ -15,7 +15,7 @@ type AdCreatedEvent struct {
 	Timestamp       string `json:"timestamp"`
 }
 
-func ListenRabbit(cfg *config.Config, adService *AdvertisementService) {
+func ListenRabbit(cfg *config.Config, adService *LinkService) {
 	conn, err := amqp.Dial(cfg.RabbitURL)
 	if err != nil {
 		log.Fatalf("Failed to connect to RabbitMQ: %v", err)

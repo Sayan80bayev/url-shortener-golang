@@ -9,6 +9,7 @@ type Config struct {
 	DBPassword    string
 	DBName        string
 	RabbitURL     string
+	RabbitQueue   string
 	AdServiceHost string
 }
 
@@ -20,6 +21,7 @@ func LoadConfig() *Config {
 		DBPassword:    getEnv("DB_PASSWORD", "user"),
 		DBName:        getEnv("DB_NAME", "password"),
 		RabbitURL:     getEnv("RABBIT_URL", "amqp://guest:guest@localhost:5672/"),
+		RabbitQueue:   getEnv("RABBIT_QUEUE", "links"),
 		AdServiceHost: getEnv("AD_SERVICE_HOST", "http://advertisement-service-host"),
 	}
 }

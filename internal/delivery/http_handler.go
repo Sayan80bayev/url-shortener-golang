@@ -7,18 +7,18 @@ import (
 )
 
 type HTTPHandler struct {
-	adService *service.AdvertisementService
+	adService *service.LinkService
 }
 
-func NewHTTPHandler(adService *service.AdvertisementService) http.Handler {
+func NewHTTPHandler(adService *service.LinkService) http.Handler {
 	h := &HTTPHandler{adService: adService}
 	mux := http.NewServeMux()
-	mux.HandleFunc("/get/", h.redirect)
+	mux.HandleFunc("/", h.redirect)
 	return mux
 }
 
 func (h *HTTPHandler) redirect(w http.ResponseWriter, r *http.Request) {
-	shortCode := r.URL.Path[len("/get/"):]
+	shortCode := r.URL.Path[len("/"):]
 	if shortCode == "" {
 		http.Error(w, "Missing short code", http.StatusBadRequest)
 		return

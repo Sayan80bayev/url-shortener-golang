@@ -9,6 +9,8 @@ import (
 	svc "url-shortener/internal/service"
 
 	"url-shortener/internal/delivery"
+
+	"github.com/streadway/amqp"
 )
 
 func main() {
@@ -19,7 +21,18 @@ func main() {
 		log.Fatal(err)
 	}
 
-	adService := svc.NewAdvertisementService(repo, cfg.AdServiceHost)
+	conn, err := amqp.Dial(cfg.RabbitURL)
+	if err != nil {
+		log.Fatalf("Failed to connect to RabbitMQ: %v", err)
+	}
+	defer conn.Close()
+
+	producer, err := svc.NewRabbitMQProducer(conn, "links")
+	if err != nil {
+		log.Fatalf("Failed to connect to RabbitMQ: %v", err)
+	}
+
+	adService := svc.NewLinkService(repo, producer, cfg.AdServiceHost)
 
 	go svc.ListenRabbit(cfg, adService)
 
